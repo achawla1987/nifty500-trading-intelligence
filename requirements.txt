@@ -1,0 +1,4 @@
+duckdb>=2.0,<3
+streamlit>=1.68,<1.69
+plotly>=7.1,<8
+requests>=2.31,<3

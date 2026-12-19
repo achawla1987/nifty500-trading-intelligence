@@ -1,0 +1,18 @@
+{
+  "fyers_current_reference": {
+    "source": "https://fyers.in/charges-list",
+    "checked_on": "2026-12-17",
+    "historical_effective_from": null,
+    "intraday": {
+      "brokerage_cap_per_order": 20,
+      "brokerage_bps": 3,
+      "dp_sell_flat": 0,
+      "stt_buy_bps": 0,
+      "stt_sell_bps": 2.5,
+      "exchange_bps": 0.30699,
+      "sebi_bps": 0.01,
+      "gst_rate": 0.18,
+      "stamp_buy_bps": 0.3
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "horizons": {"short": 20, "medium": 60, "long": 120},
+  "pivot_left": 2,
+  "pivot_right": 2,
+  "minimum_swing_pct": 2.0,
+  "retracements": [0.236, 0.382, 0.5, 0.618, 0.786],
+  "extensions": [1.272, 1.618, 2.0, 2.618],
+  "cluster_tolerance_pct": 0.5,
+  "daily_weekly_tolerance_pct": 0.75
+}

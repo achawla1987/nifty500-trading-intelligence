@@ -1,0 +1,7 @@
+{
+  "trend_breakout": {"enabled": true, "resistance_lookback": 10, "setup_max_age": 3, "setup_proximity_pct": 3.0, "relative_volume_min": 1.5, "delivery_pct_min": null},
+  "supertrend_pullback": {"enabled": true, "supertrend_atr_multiplier": 3.0, "pullback_proximity_pct": 3.0, "max_ema20_extension_pct": 8.0, "rsi_min": 50, "rsi_max": 75, "relative_volume_min": 1.2},
+  "relative_strength_momentum": {"enabled": false, "reason": "Verified continuous NIFTY 50 benchmark history unavailable"},
+  "high52_breakout": {"enabled": true, "high_lookback_sessions": 252, "setup_proximity_pct": 5.0, "max_ema20_extension_pct": 12.0, "rsi_min": 55, "relative_volume_min": 1.2, "delivery_pct_min": null},
+  "research": {"holding_period_sensitivity": [20, 30, 60, 120], "risk_reward_sensitivity": [1.5, 2.0, 3.0], "minimum_validation_trades": 20, "maximum_validation_drawdown": 0.5}
+}

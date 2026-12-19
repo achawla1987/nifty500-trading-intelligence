@@ -1,0 +1,11 @@
+{
+  "windows": {"one_month": 21, "three_months": 63, "six_months": 126},
+  "acceleration_window": 21,
+  "weekly_sessions": 5,
+  "relative_strength_threshold_pct": 0.0,
+  "relative_acceleration_threshold_pct": 0.0,
+  "minimum_history_sessions": 127,
+  "emerging_min_sector_relative_pct": 0.0,
+  "emerging_peer_percentile": 0.75,
+  "leader_count": 5
+}

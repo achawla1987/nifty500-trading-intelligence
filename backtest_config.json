@@ -1,0 +1,18 @@
+{
+  "initial_capital": 25000,
+  "monthly_contribution": 0,
+  "risk_per_trade": 0.01,
+  "max_positions": 5,
+  "max_exposure": 0.9,
+  "strategy_allocation": {"nr_breakout": 0.34, "rsi_momentum": 0.33, "adr_expansion": 0.33},
+  "atr_stop_multiplier": 2.0,
+  "risk_reward": 2.0,
+  "risk_reward_sensitivity": [1.5, 2.0, 3.0],
+  "holding_period": 20,
+  "holding_period_options": [5, 10, 15, 20, 30, 60, 120],
+  "trailing_stop": false,
+  "trend_reversal_exit": true,
+  "slippage_bps": 5,
+  "costs": {"brokerage_cap_per_order": 20, "brokerage_bps": 30, "dp_sell_flat": 12.5, "stt_buy_bps": 10, "stt_sell_bps": 10, "exchange_bps": 0.297, "sebi_bps": 0.01, "gst_rate": 0.18, "stamp_buy_bps": 1.5},
+  "research_periods": {"in_sample": ["2020-01-01", "2023-12-31"], "validation": ["2024-01-01", "2024-12-31"], "final_holdout": ["2025-01-01", "2026-10-30"]}
+}

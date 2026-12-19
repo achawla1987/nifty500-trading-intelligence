@@ -1,0 +1,24 @@
+{
+  "factor_weights": {"trend": 25, "relative_strength": 25, "momentum": 20, "accumulation": 15, "structure_volatility": 15},
+  "rs_neutral_band_pct": 20,
+  "momentum_scale_pct": 20,
+  "volume_expansion_min": 1.5,
+  "structure_distance_scale_pct": 20,
+  "reject_unresolved_actions": true,
+  "classification_extra_lag_days": 5,
+  "minimum_clean_sessions": 253,
+  "minimum_completed_weeks": 40,
+  "top_count": 20,
+  "sector_top_count": 10,
+  "categories": {
+    "strong_trend_min": 85,
+    "emerging_rsi_min": 50,
+    "emerging_rsi_max": 75,
+    "emerging_momentum_min": 60,
+    "rs_leader_3m_min_pct": 5,
+    "breakout_distance_pct": 3,
+    "consolidation_width_max_pct": 12,
+    "accumulation_relative_volume_min": 1.5,
+    "weakening_rsi_max": 45
+  }
+}

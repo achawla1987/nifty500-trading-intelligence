@@ -1,0 +1,7 @@
+{
+  "nr_breakout": {"enabled": true, "lookback": 7, "setup_max_age": 3, "relative_volume_min": 1.2, "setup_proximity_pct": 3.0},
+  "rsi_momentum": {"enabled": true, "rsi_min": 50, "rsi_max": 75, "daily_return_min_pct": 0.5, "relative_volume_min": 1.2},
+  "adr_expansion": {"enabled": true, "adr_contraction_ratio": 0.85, "range_expansion_ratio": 1.2, "relative_volume_min": 1.2},
+  "scoring": {"trend": 25, "momentum": 20, "volatility": 20, "volume": 20, "delivery": 15},
+  "reject_unresolved_actions": true
+}
