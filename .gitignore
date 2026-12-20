@@ -1,3 +1,4 @@
+@'
 # Python
 __pycache__/
 *.py[cod]
@@ -31,9 +32,10 @@ phase96a_staging/
 phase9_1_preparation/
 phase9_2_backup/
 
-# Keep Phase 9.3 staging data separate from official data
+# Phase 9.3 experimental staging data
 data/phase93_staging/
 
 # OS files
 .DS_Store
 Thumbs.db
+'@ | Set-Content -Encoding utf8 .gitignore
