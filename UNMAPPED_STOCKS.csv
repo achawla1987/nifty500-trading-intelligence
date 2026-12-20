@@ -1,0 +1,148 @@
+symbol,isin,company_name,industry,sector,sector_index,reason,ranked
+ABB,INE117A01022,ABB India Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+ACC,INE012A01025,ACC Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+ACE,INE731H01025,Action Construction Equipment Limited,"Agricultural, Commercial & Construction Vehicles",Capital Goods,,no_reviewed_index_proxy,True
+ADANIENT,INE423A01024,Adani Enterprises Limited,Metals & Minerals Trading,Metals & Mining,Nifty Metal,index_or_stock_lookback_missing,False
+ADANIPORTS,INE742F01042,Adani Ports and Special Economic Zone Limited,Transport Infrastructure,Services,,no_reviewed_index_proxy,True
+AFCONS,INE101I01011,Afcons Infrastructure Limited,Construction,Construction,,no_reviewed_index_proxy,True
+AIAENG,INE212H01026,AIA Engineering Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+AMBUJACEM,INE079A01024,Ambuja Cements Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+APARINDS,INE372A01015,Apar Industries Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+APLAPOLLO,INE702C01027,APL Apollo Tubes Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+ASHOKLEY,INE208A01029,Ashok Leyland Limited,"Agricultural, Commercial & Construction Vehicles",Capital Goods,,no_reviewed_index_proxy,True
+ASTRAL,INE006I01046,Astral Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+AZAD,INE02IJ01035,Azad Engineering Ltd,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+BAGMANE,,,,,,no_dated_industry,False
+BDL,INE171Z01026,Bharat Dynamics Limited,Aerospace & Defense,Capital Goods,,no_reviewed_index_proxy,True
+BEL,INE263A01024,Bharat Electronics Limited,Aerospace & Defense,Capital Goods,,no_reviewed_index_proxy,True
+BEML,INE258A01024,BEML Limited,"Agricultural, Commercial & Construction Vehicles",Capital Goods,,no_reviewed_index_proxy,True
+BHARATCOAL,INE05XR01022,Bharat Coking Coal Limited,Consumable Fuels,"Oil, Gas & Consumable Fuels",Nifty Energy,index_or_stock_lookback_missing,False
+BHEL,INE257A01026,Bharat Heavy Electricals Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+BIRET,,,,,,no_dated_industry,False
+BLS,INE153T01027,BLS International Services Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+CARBORUNIV,INE120A01034,Carborundum Universal Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+CEMPRO,INE686A01026,Cemindia Projects Ltd,Construction,Construction,,no_reviewed_index_proxy,True
+CGPOWER,INE067A01029,CG Power and Industrial Solutions Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+CLEANMAX,INE647U01026,Clean Max Enviro Energy Solutions Limited,Power,Power,Nifty Energy,index_or_stock_lookback_missing,False
+CMPDI,INE05HV01027,Central Mine Planning & Design Institute Limited,Commercial Services & Supplies,Services,,no_reviewed_index_proxy,False
+COCHINSHIP,INE704P01025,Cochin Shipyard Limited,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+CONCOR,INE111A01025,Container Corporation of India Limited,Transport Services,Services,,no_reviewed_index_proxy,True
+CPPLUS,INE819V01029,Aditya Infotech Limited,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+CUMMINSIND,INE298A01020,Cummins India Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+DALBHARAT,INE00R701025,Dalmia Bharat Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+DATAPATTNS,INE0IX101010,Data Patterns (India) Limited,Aerospace & Defense,Capital Goods,,no_reviewed_index_proxy,True
+DELHIVERY,INE148O01028,Delhivery Limited,Transport Services,Services,,no_reviewed_index_proxy,True
+DEVYANI,INE872J01023,Devyani International Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+ECLERX,INE738I01010,eClerx Services Limited,Commercial Services & Supplies,Services,,no_reviewed_index_proxy,True
+EIHOTEL,INE230A01023,EIH Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+ELECON,INE205B01031,Elecon Engineering Company Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+ELGIEQUIP,INE285A01027,Elgi Equipments Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+EMBASSY,,,,,,no_dated_industry,False
+EMMVEE,INE1C6T01020,Emmvee Photovoltaic Power Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,False
+ENGINERSIN,INE510A01028,Engineers India Limited,Construction,Construction,,no_reviewed_index_proxy,True
+ENRIN,INE1NPP01017,Siemens Energy India Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+ESCORTS,INE042A01014,Escorts Kubota Limited,"Agricultural, Commercial & Construction Vehicles",Capital Goods,,no_reviewed_index_proxy,True
+FINCABLES,INE235A01022,Finolex Cables Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+FRACTAL,INE212S01015,Fractal Analytics Ltd,IT - Software,Information Technology,Nifty IT,index_or_stock_lookback_missing,False
+FSL,INE684F01012,Firstsource Solutions Limited,Commercial Services & Supplies,Services,,no_reviewed_index_proxy,True
+GALLANTT,INE297H01019,Gallantt Ispat Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+GESHIP,INE017A01032,The Great Eastern Shipping Company Limited,Transport Services,Services,,no_reviewed_index_proxy,True
+GMRAIRPORT,INE776C01039,GMR Airports Limited,Transport Infrastructure,Services,,no_reviewed_index_proxy,True
+GODREJIND,INE233A01035,Godrej Industries Limited,Diversified,Diversified,,no_reviewed_index_proxy,True
+GPIL,INE177H01039,Godawari Power and Ispat Ltd,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+GRAPHITE,INE371A01025,Graphite India Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+GRASIM,INE047A01021,Grasim Industries Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+GROWW,INE0HOQ01053,Billionbrains Garage Ventures Ltd,Capital Markets,Financial Services,Nifty Financial Services,index_or_stock_lookback_missing,False
+GRSE,INE382Z01011,Garden Reach Shipbuilders & Engineers Limited,Aerospace & Defense,Capital Goods,,no_reviewed_index_proxy,True
+GVT&D,INE200A01026,GE Vernova T&D India Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+HAL,INE066F01020,Hindustan Aeronautics Limited,Aerospace & Defense,Capital Goods,,no_reviewed_index_proxy,True
+HBLENGINE,INE292B01021,HBL Engineering Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+HEGAM,INE545A01024,HEG Advanced Materials Ltd,Industrial Products,Capital Goods,,no_reviewed_index_proxy,False
+HFCL,,,,,,no_dated_industry,False
+HINDUNILVR,INE030A01027,Hindustan Unilever Limited,Diversified FMCG,Fast Moving Consumer Goods,Nifty FMCG,index_or_stock_lookback_missing,False
+HONAUT,INE671A01010,Honeywell Automation India Limited,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+ICICIAMC,INE346A01027,ICICI Prudential Asset Management Company Limited,Capital Markets,Financial Services,Nifty Financial Services,index_or_stock_lookback_missing,False
+IGIL,INE0Q9301021,International Gemological Institute Limited,Commercial Services & Supplies,Services,,no_reviewed_index_proxy,True
+INDHOTEL,INE053A01029,The Indian Hotels Company Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+INDIACEM,INE383A01012,The India Cements Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+INDIGO,INE646L01027,InterGlobe Aviation Limited,Transport Services,Services,,no_reviewed_index_proxy,True
+INOXINDIA,INE616N01034,Inox India Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+INOXWIND,INE066P01011,Inox Wind Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+IRB,INE821I01022,IRB Infrastructure Developers Limited,Construction,Construction,,no_reviewed_index_proxy,True
+IRCON,INE962Y01021,IRCON International Limited,Construction,Construction,,no_reviewed_index_proxy,True
+IRCTC,INE335Y01020,Indian Railway Catering And Tourism Corporation Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+ITCHOTELS,INE379A01028,ITC Hotels Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+JINDALSAW,INE324A01032,Jindal Saw Ltd,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+JKCEMENT,INE823G01014,JK Cement Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+JSWCEMENT,INE718I01012,JSW Cement Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+JSWINFRA,INE880J01026,JSW Infrastructure Ltd,Transport Infrastructure,Services,,no_reviewed_index_proxy,True
+JUBLFOOD,INE797F01020,Jubilant Foodworks Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+JWL,INE209L01016,Jupiter Wagons Limited,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+JYOTICNC,INE980O01024,Jyoti CNC Automation Ltd,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+KAYNES,INE918Z01012,Kaynes Technology India Limited,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+KEC,INE389H01022,KEC International Limited,Construction,Construction,,no_reviewed_index_proxy,True
+KEI,INE878B01027,KEI Industries Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+KIRLOSBROS,INE732A01036,Kirloskar Brothers Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+KIRLOSENG,INE146L01010,Kirloskar Oil Engines Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+KPIL,INE220B01022,Kalpataru Projects International Limited,Construction,Construction,,no_reviewed_index_proxy,True
+KPRMILL,INE930H01031,K.P.R. Mill Limited,Textiles & Apparels,Textiles,,no_reviewed_index_proxy,True
+KSB,INE999A01023,KSB Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+LEMONTREE,INE970X01018,Lemon Tree Hotels Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+LENSKART,INE956O01016,Lenskart Solutions Limited,Retailing,Consumer Services,Nifty Retail,index_or_stock_lookback_missing,False
+LT,INE018A01030,Larsen & Toubro Limited,Construction,Construction,,no_reviewed_index_proxy,True
+MAZDOCK,INE249Z01020,Mazagon Dock Shipbuilders Limited,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+MEESHO,INE0VDM01015,Meesho Ltd,Retailing,Consumer Services,Nifty Retail,index_or_stock_lookback_missing,False
+MMTC,INE123F01029,MMTC Limited,Commercial Services & Supplies,Services,,no_reviewed_index_proxy,True
+MTARTECH,INE864I01014,MTAR Technologies Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+NATCOPHARM,INE987B01026,Natco Pharma Limited,Pharmaceuticals & Biotechnology,Healthcare,Nifty Pharma,index_or_stock_lookback_missing,False
+NBCC,INE095N01031,NBCC (India) Limited,Construction,Construction,,no_reviewed_index_proxy,True
+NCC,INE868B01028,NCC Limited,Construction,Construction,,no_reviewed_index_proxy,True
+NUVOCO,INE118D01016,Nuvoco Vistas Corporation Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+OLAELEC,INE0LXG01040,Ola Electric Mobility Ltd,Automobiles,Automobile and Auto Components,Nifty Auto,index_or_stock_lookback_missing,False
+PAGEIND,INE761H01022,Page Industries Limited,Textiles & Apparels,Textiles,,no_reviewed_index_proxy,True
+PINELABS,INE15B701018,Pine Labs Limited,Financial Technology (Fintech),Financial Services,Nifty Financial Services,index_or_stock_lookback_missing,False
+PIRAMALFIN,INE202B01038,Piramal Finance Limited,Finance,Financial Services,Nifty Financial Services,index_or_stock_lookback_missing,False
+POLYCAB,INE455K01017,Polycab India Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+POWERINDIA,INE07Y701011,Hitachi Energy India Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+PREMIERENE,INE0BS701011,Premier Energies Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+PTCIL,INE596F01018,PTC Industries Ltd,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+PWL,INE0LP301011,PhysicsWallah Limited,Other Consumer Services,Consumer Services,,no_reviewed_index_proxy,False
+RAMCOCEM,INE331A01037,The Ramco Cements Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+REDINGTON,INE891D01026,Redington Limited,Commercial Services & Supplies,Services,,no_reviewed_index_proxy,True
+RHIM,INE743M01012,RHI Magnesita India Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+RITES,INE320J01015,RITES Limited,Construction,Construction,,no_reviewed_index_proxy,True
+RRKABEL,INE777K01022,R R Kabel Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+RVNL,INE415G01027,Rail Vikas Nigam Limited,Construction,Construction,,no_reviewed_index_proxy,True
+SCHNEIDER,INE839M01018,Schneider Electric Infrastructure Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+SCI,INE109A01011,Shipping Corporation Of India Limited,Transport Services,Services,,no_reviewed_index_proxy,True
+SHREECEM,INE070A01015,Shree Cement Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+SHYAMMETL,INE810G01011,Shyam Metalics and Energy Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+SIEMENS,INE003A01024,Siemens Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+STLTECH,,,,,,no_dated_industry,False
+SUPREMEIND,INE195A01028,Supreme Industries Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+SUZLON,INE040H01021,Suzlon Energy Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+SYRMA,INE0DYJ01015,Syrma SGS Technology Ltd,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+TARIL,INE763I01026,Transformers And Rectifiers (India) Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+TBOTEK,INE673O01025,TBO Tek Limited,Leisure Services,Consumer Services,,no_reviewed_index_proxy,True
+TDPOWERSYS,INE419M01035,TD Power Systems Ltd,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+TECHNOE,INE285K01026,Techno Electric & Engineering Company Limited,Construction,Construction,,no_reviewed_index_proxy,True
+TEGA,INE011K01018,Tega Industries Limited,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+TENNIND,INE19RI01016,Tenneco Clean Air India Limited,Auto Components,Automobile and Auto Components,Nifty Auto,index_or_stock_lookback_missing,False
+THERMAX,INE152A01029,Thermax Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+TIMKEN,INE325A01013,Timken India Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+TITAGARH,INE615H01020,Titagarh Rail Systems Limited,Industrial Manufacturing,Capital Goods,,no_reviewed_index_proxy,True
+TMCV,INE1TAE01010,Tata Motors Ltd,"Agricultural, Commercial & Construction Vehicles",Capital Goods,,no_reviewed_index_proxy,False
+TRIDENT,INE064C01022,Trident Limited,Textiles & Apparels,Textiles,,no_reviewed_index_proxy,True
+TRITURBINE,INE152M01016,Triveni Turbine Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+ULTRACEMCO,INE481G01011,UltraTech Cement Limited,Cement & Cement Products,Construction Materials,,no_reviewed_index_proxy,True
+USHAMART,INE228A01035,Usha Martin Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+VAML,INE1CDF01017,Vedanta Aluminium Metal Limited,Non - Ferrous Metals,Metals & Mining,Nifty Metal,index_or_stock_lookback_missing,False
+VEDL,INE205A01025,Vedanta Limited,Diversified Metals,Metals & Mining,Nifty Metal,index_or_stock_lookback_missing,False
+VEDPOWER,INE694L01019,Vedanta Power Ltd,Power,Power,Nifty Energy,index_or_stock_lookback_missing,False
+VISL,INE1CLE01013,Vedanta Iron And Steel Limited,Ferrous Metals,Metals & Mining,Nifty Metal,index_or_stock_lookback_missing,False
+VOGL,INE704J01044,Vedanta Oil and Gas Ltd,Oil,"Oil, Gas & Consumable Fuels",Nifty Oil & Gas,index_or_stock_lookback_missing,False
+VTL,INE825A01020,Vardhman Textiles Limited,Textiles & Apparels,Textiles,,no_reviewed_index_proxy,True
+WAAREEENER,INE377N01017,Waaree Energies Limited,Electrical Equipment,Capital Goods,,no_reviewed_index_proxy,True
+WELCORP,INE191B01025,Welspun Corp Limited,Industrial Products,Capital Goods,,no_reviewed_index_proxy,True
+WELSPUNLIV,INE192B01031,Welspun Living Limited,Textiles & Apparels,Textiles,,no_reviewed_index_proxy,True
+ZENTEC,INE251B01027,Zen Technologies Limited,Aerospace & Defense,Capital Goods,,no_reviewed_index_proxy,True

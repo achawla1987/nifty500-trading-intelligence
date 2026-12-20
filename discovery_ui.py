@@ -164,6 +164,41 @@ def quality_summary(rows: list[dict], refresh: dict, selected_day: str) -> dict:
     }
 
 
+def coverage_caption(coverage: dict, universe_mode: str) -> str:
+    """Format universe coverage dict into a one-line caption."""
+    mode_label = "NIFTY 500" if universe_mode == "n500" else "All NSE EQ"
+    eligible = coverage.get("eligible_symbols", 0)
+    ranked = coverage.get("ranked_symbols", 0)
+    unranked = coverage.get("unranked_count", 0)
+    isin_avail = coverage.get("isin_available", 0)
+    isin_unavail = coverage.get("isin_unavailable", 0)
+    mem_verified = coverage.get("membership_verified", 0)
+    mem_unverified = coverage.get("membership_unverified", 0)
+    parts = [f"{mode_label}: {ranked} ranked / {eligible} eligible"]
+    if isin_unavail:
+        parts.append(f"ISIN unavailable: {isin_unavail}")
+    if mem_unverified:
+        parts.append(f"Membership unverified: {mem_unverified}")
+    if unranked:
+        reason_summary = "; ".join(f"{k}: {v}" for k, v in sorted(coverage.get("unranked_reasons", {}).items()))
+        parts.append(f"Unranked: {unranked} ({reason_summary})")
+    return " · ".join(parts)
+
+
+def unranked_reason_rows(rows: list[dict]) -> list[dict]:
+    """Group unranked rows by reason for display."""
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for r in rows:
+        if r.get("overall_rank") is not None and r.get("overall_score") is not None:
+            continue
+        reason = r.get("unranked_reason") or r.get("quality_flags") or "Unavailable"
+        reason_key = str(reason).split(";")[0].split("|")[0].strip() or "Unavailable"
+        groups[reason_key].append(r)
+    return [{"Reason": k, "Count": len(v), "Symbols": ", ".join(r["symbol"] for r in v[:10])}
+            for k, v in sorted(groups.items(), key=lambda x: -len(x[1]))]
+
+
 def sector_display_rows(rows: list[dict]) -> list[dict]:
     def pct(value):
         return None if value is None else round(value, 2)

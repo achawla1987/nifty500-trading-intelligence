@@ -61,23 +61,30 @@ def isin_history_bridge(con,isin,symbol,day,review_flags=None):
     return segmented,aliases
 
 
-def rank_stocks(on_date,con,cfg,quarantine_log=None):
+def rank_stocks(on_date,con,cfg,quarantine_log=None,universe_query="membership"):
     day=str(on_date)
     if not con.execute('SELECT 1 FROM latest_prices WHERE date=? LIMIT 1',[day]).fetchone():
         raise ValueError(f'{day} is not an available trading session')
-    # Every source is cut off at the requested date. Industry rows become
-    # visible only on their stated PIT availability date.
-    universe=[r[0] for r in con.execute('SELECT DISTINCT symbol FROM membership WHERE valid_from<=? AND (valid_to IS NULL OR valid_to>?) ORDER BY symbol',[day,day]).fetchall()]
+    if universe_query=="all_eq":
+        universe=[r[0] for r in con.execute("SELECT DISTINCT symbol FROM latest_prices WHERE series='EQ' AND date<=? ORDER BY symbol",[day]).fetchall()]
+    else:
+        universe=[r[0] for r in con.execute('SELECT DISTINCT symbol FROM membership WHERE valid_from<=? AND (valid_to IS NULL OR valid_to>?) ORDER BY symbol',[day,day]).fetchall()]
     universe_set=set(universe)
     current=_dict_rows(con.execute("""SELECT p.*,i.* EXCLUDE(symbol,date) FROM latest_prices p
         JOIN indicator_history i ON i.symbol=p.symbol AND i.date=p.date
         WHERE p.date=? AND p.series='EQ'""",[day]))
     current={r['symbol']:r for r in current if r['symbol'] in universe_set}
     history=defaultdict(list)
-    cursor=con.execute("""SELECT p.symbol,p.isin,p.date,p.open,p.high,p.low,p.close,p.volume,d.delivery_pct
-        FROM latest_prices p JOIN (SELECT DISTINCT symbol FROM membership WHERE valid_from<=? AND (valid_to IS NULL OR valid_to>?)) m USING(symbol)
-        LEFT JOIN latest_delivery d ON p.symbol=d.symbol AND p.date=d.date AND p.series=d.series
-        WHERE p.date<=? AND p.series='EQ' ORDER BY p.symbol,p.date""",[day,day,day])
+    if universe_query=="all_eq":
+        cursor=con.execute("""SELECT p.symbol,p.isin,p.date,p.open,p.high,p.low,p.close,p.volume,d.delivery_pct
+            FROM latest_prices p
+            LEFT JOIN latest_delivery d ON d.symbol=p.symbol AND d.date=p.date AND d.series=p.series
+            WHERE p.date<=? AND p.series='EQ' ORDER BY p.symbol,p.date""",[day])
+    else:
+        cursor=con.execute("""SELECT p.symbol,p.isin,p.date,p.open,p.high,p.low,p.close,p.volume,d.delivery_pct
+            FROM latest_prices p JOIN (SELECT DISTINCT symbol FROM membership WHERE valid_from<=? AND (valid_to IS NULL OR valid_to>?)) m USING(symbol)
+            LEFT JOIN latest_delivery d ON p.symbol=d.symbol AND p.date=d.date AND p.series=d.series
+            WHERE p.date<=? AND p.series='EQ' ORDER BY p.symbol,p.date""",[day,day,day])
     cols=[x[0] for x in cursor.description]
     while batch:=cursor.fetchmany(10000):
         for value in batch:

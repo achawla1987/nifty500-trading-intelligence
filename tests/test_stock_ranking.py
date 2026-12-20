@@ -97,7 +97,7 @@ class DiscoveryTests(unittest.TestCase):
              'reject_unresolved_actions':True,'categories':{'strong_trend_min':85,'emerging_rsi_min':50,'emerging_rsi_max':75,
              'emerging_momentum_min':60,'rs_leader_3m_min_pct':5,'breakout_distance_pct':3,
              'consolidation_width_max_pct':12,'accumulation_relative_volume_min':1.5,'weakening_rsi_max':45}}
-        rankings=rank_stocks('2022-06-30',con,cfg)
+        rankings=rank_stocks('2022-06-30',con,cfg, universe_query="membership")
         self.assertEqual([x['symbol'] for x in rankings],['ABC'])
         result=rankings[0]
         self.assertEqual(result['company_name'],'Past Name')

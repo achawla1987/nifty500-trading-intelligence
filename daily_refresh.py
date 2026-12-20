@@ -1,4 +1,4 @@
-"""Resumable completed-session refresh for local NIFTY 500 discovery.
+"""Resumable completed-session refresh for local NIFTY 500 / All NSE discovery.
 
 Uses the documented keyless TejHQ full-market snapshot for raw OHLCV, official
 NSE full daily reports for delivery, and official NSE PR archives for actions.
@@ -327,7 +327,7 @@ def _coverage(issues: list[str], result: dict, db_path: Path = DB):
 
 
 def refresh(through: str | None = None, fyers_csv: Path | None = None,
-            skip_ranking: bool = False) -> dict:
+            skip_ranking: bool = False, universe: list[str] | None = None) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     lock = OUT / "refresh.lock"
     try:
@@ -338,7 +338,7 @@ def refresh(through: str | None = None, fyers_csv: Path | None = None,
         handle.write(f"pid={os.getpid()} started={_now_utc()}\n")
     result = {"started_utc": _now_utc(), "mode": "FYERS CSV" if fyers_csv else "TejHQ keyless snapshot",
               "requested_through": through, "new_price_rows": 0, "new_delivery_rows": 0,
-              "new_action_rows": 0, "rankings_created": 0}
+              "new_action_rows": 0, "rankings_created": 0, "universes": universe or ["n500"]}
     issues = []
     warnings = []
     try:
@@ -450,10 +450,11 @@ def refresh(through: str | None = None, fyers_csv: Path | None = None,
                 for day in sessions:
                     if day not in have_prices:
                         continue
-                    outcome = generate_ranking(str(day))
-                    if outcome["status"] == "created":
-                        result["rankings_created"] += 1
-                    print(f"Ranking {day}: {outcome['status']}", flush=True)
+                    for uni in (universe or ["n500"]):
+                        outcome = generate_ranking(str(day), universe=uni)
+                        if outcome["status"] == "created":
+                            result["rankings_created"] += 1
+                        print(f"Ranking {day} [{uni}]: {outcome['status']}", flush=True)
                 try:
                     result["sector_research"] = build_sector_research()
                 except Exception as exc:
@@ -486,7 +487,10 @@ if __name__ == "__main__":
     parser.add_argument("--through", help="Completed date cutoff YYYY-MM-DD")
     parser.add_argument("--fyers-csv", type=Path, help="Use an already completed FYERS export instead of Tej snapshots")
     parser.add_argument("--skip-ranking", action="store_true", help="Import and validate data only")
+    parser.add_argument("--universe", action="append", default=None,
+                        choices=["n500", "nse_all_eq"],
+                        help="Ranking universe(s); repeat for both (default: n500)")
     args = parser.parse_args()
-    summary = refresh(args.through, args.fyers_csv, args.skip_ranking)
+    summary = refresh(args.through, args.fyers_csv, args.skip_ranking, args.universe)
     print(json.dumps(summary, indent=2, default=str))
     raise SystemExit(0 if summary["status"] in ("complete", "complete_with_warnings", "data_only") else 1)

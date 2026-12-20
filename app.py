@@ -1,4 +1,4 @@
-"""Local NIFTY 500 stock discovery dashboard with an explicit EOD refresh action."""
+"""Local NIFTY 500 / All NSE stock discovery dashboard with an explicit EOD refresh action."""
 from __future__ import annotations
 
 import subprocess
@@ -22,8 +22,8 @@ from discovery_ui import (breadth_metric_items, category_list, fibonacci_anchor_
 
 
 @st.cache_data(ttl=120, max_entries=6, show_spinner=False)
-def _rankings(day: str, snapshot_mtime: int):
-    return load_rankings(day)
+def _rankings(day: str, universe: str, snapshot_mtime: int):
+    return load_rankings(day, universe=universe)
 
 
 @st.cache_data(ttl=120, max_entries=6, show_spinner=False)
@@ -37,8 +37,8 @@ def _detail(symbol: str, day: str, ranking: dict, db_mtime: int):
 
 
 @st.cache_data(ttl=120, max_entries=30, show_spinner=False)
-def _movements(day: str, kind: str, file_mtime: int):
-    return movement_data(day, kind)
+def _movements(day: str, kind: str, universe: str, file_mtime: int):
+    return movement_data(day, kind, universe=universe)
 
 
 @st.cache_data(ttl=120, max_entries=8, show_spinner=False)
@@ -787,10 +787,13 @@ def _stock_details(rows: list[dict], day: str, db_mtime: int):
 
 
 def main():
-    st.set_page_config(page_title="NIFTY 500 Discovery", page_icon="📈", layout="wide",
+    st.set_page_config(page_title="NIFTY 500 / All NSE Discovery", page_icon="📈", layout="wide",
                        initial_sidebar_state="expanded")
-    st.title("NIFTY 500 · Stock Discovery")
-    snapshots = available_snapshots()
+    if "universe" not in st.session_state:
+        st.session_state.universe = "n500"
+    universe_label = "NIFTY 500 / All NSE · Stock Discovery" if st.session_state.universe == "nse_all_eq" else "NIFTY 500 · Stock Discovery"
+    st.title(universe_label)
+    snapshots = available_snapshots(universe=st.session_state.universe)
     if not snapshots:
         st.error("No saved ranking Parquet snapshot found under data/ranking_history or data/rankings_phase62.")
         st.stop()
@@ -802,6 +805,9 @@ def main():
                              type="primary" if st.session_state.nav_page == name else "secondary"):
             st.session_state.nav_page = name
             st.rerun()
+    st.sidebar.selectbox("Universe", ["n500", "nse_all_eq"],
+                         format_func=lambda v: "NIFTY 500" if v == "n500" else "All NSE EQ",
+                         key="universe")
     refresh = refresh_metadata()
     if st.sidebar.button("Refresh Data", width="stretch", disabled=refresh["running"]):
         base = Path(__file__).resolve().parent
@@ -814,15 +820,16 @@ def main():
         st.sidebar.success("End-of-day refresh started. Reopen this page to see its logged result.")
     if refresh["running"]:
         st.sidebar.info("Refresh in progress")
+    universe = st.session_state.universe
     day = st.sidebar.selectbox("Saved ranking date", snapshots)
     st.sidebar.caption("Local research; no orders or broker connection. Refresh updates local data.")
-    path = snapshot_path(day)
-    rows = _rankings(day, path.stat().st_mtime_ns)
-    movement_folder = Path(__file__).resolve().parent / "data" / "ranking_history" / day
+    path = snapshot_path(day, universe=universe)
+    rows = _rankings(day, universe, path.stat().st_mtime_ns)
+    movement_folder = Path(__file__).resolve().parent / "data" / "ranking_history" / day / universe
     daily_file = movement_folder / "daily_movement.parquet"
     weekly_file = movement_folder / "weekly_movement.parquet"
-    daily = _movements(day, "daily", daily_file.stat().st_mtime_ns if daily_file.exists() else 0)
-    weekly = _movements(day, "weekly", weekly_file.stat().st_mtime_ns if weekly_file.exists() else 0)
+    daily = _movements(day, "daily", universe, daily_file.stat().st_mtime_ns if daily_file.exists() else 0)
+    weekly = _movements(day, "weekly", universe, weekly_file.stat().st_mtime_ns if weekly_file.exists() else 0)
     rows = attach_movements(rows, daily, weekly)
     db_path = Path(__file__).resolve().parent / "data" / "nifty500.duckdb"
     db_mtime = db_path.stat().st_mtime_ns

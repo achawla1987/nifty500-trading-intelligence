@@ -5,7 +5,7 @@ from math import isfinite, sqrt
 
 
 def mean(values, count):
-    return sum(values) / count if len(values) == count else None
+    return sum(values) / count if len(values) == count and all(x is not None for x in values) else None
 
 
 def calculate(rows, actions=()):
@@ -57,13 +57,13 @@ def calculate(rows, actions=()):
             previous = previous * factor if previous is not None else None
             avg_tr = avg_tr * factor if avg_tr is not None else None
             trs = deque((x * factor for x in trs), maxlen=14)
-            vols = deque((x / factor for x in vols), maxlen=20)
+            vols = deque((x / factor if x is not None else None for x in vols), maxlen=20)
             # RSI gains and losses both scale, preserving their ratio.
             avg_gain = avg_gain * factor if avg_gain is not None else None
             avg_loss = avg_loss * factor if avg_loss is not None else None
             gains = deque((x * factor for x in gains), maxlen=14)
             losses = deque((x * factor for x in losses), maxlen=14)
-        valid = all(x is not None and isfinite(x) for x in (op, hi, lo, close, volume)) and lo > 0 and lo <= min(op, close) <= hi and lo <= max(op, close) <= hi and volume >= 0
+        valid = all(x is not None and isfinite(x) for x in (op, hi, lo, close)) and lo > 0 and lo <= min(op, close) <= hi and lo <= max(op, close) <= hi
         if not valid:
             previous = None
             closes.clear(); ranges.clear(); adr.clear(); vols.clear(); bb.clear(); widths.clear(); deliveries.clear()
@@ -101,7 +101,7 @@ def calculate(rows, actions=()):
             center = sum(bb) / 20
             variance = sum((x - center) ** 2 for x in bb) / 20
             width = 400 * sqrt(variance) / center if center > 0 else None
-        relative_volume = volume / prior_vol if prior_vol and prior_vol > 0 else None
+        relative_volume = volume / prior_vol if volume is not None and isfinite(volume) and volume >= 0 and prior_vol and prior_vol > 0 else None
         delivery_trend = None
         if delivery_pct is not None and len(deliveries) == 20 and all(x is not None for x in deliveries):
             delivery_trend = delivery_pct - sum(deliveries) / 20
@@ -121,5 +121,5 @@ def calculate(rows, actions=()):
         yield out
         if width is not None:
             widths.append(width)
-        closes.append(close); vols.append(volume); deliveries.append(delivery_pct)
+        closes.append(close); vols.append(volume if volume is not None and isfinite(volume) and volume >= 0 else None); deliveries.append(delivery_pct)
         previous = close

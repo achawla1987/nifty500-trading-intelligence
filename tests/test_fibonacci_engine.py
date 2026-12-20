@@ -97,7 +97,7 @@ class FibonacciTests(unittest.TestCase):
         sessions = [str(r["date"]) for r in sample]
         self.assertTrue(analyze(missing, str(sample[-1]["date"]), market_sessions=sessions)["gap_reset"])
         invalid = sample[:]
-        invalid[-1] = {**invalid[-1], "volume": None}
+        invalid[-1] = {**invalid[-1], "close": None}
         self.assertEqual(analyze(invalid, str(sample[-1]["date"]))["status"], "invalid_price")
 
     def test_split_bonus_adjustment_uses_existing_rules(self):

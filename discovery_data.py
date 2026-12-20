@@ -40,12 +40,12 @@ def _records(cursor):
     return [dict(zip(names, row)) for row in cursor.fetchall()]
 
 
-def available_snapshots(root: Path = ROOT) -> list[str]:
-    return list(reversed(snapshot_dates(root)))
+def available_snapshots(root: Path = ROOT, universe: str = "n500") -> list[str]:
+    return list(reversed(snapshot_dates(root, universe)))
 
 
-def snapshot_path(day: str, root: Path = ROOT) -> Path:
-    return snapshot_file(day, root)
+def snapshot_path(day: str, root: Path = ROOT, universe: str = "n500") -> Path:
+    return snapshot_file(day, root, universe)
 
 
 def refresh_metadata(root: Path = ROOT) -> dict:
@@ -66,11 +66,21 @@ def refresh_metadata(root: Path = ROOT) -> dict:
     return result
 
 
-def movement_data(day: str, kind: str, root: Path = ROOT) -> list[dict]:
+def movement_data(day: str, kind: str, root: Path = ROOT, universe: str = "n500") -> list[dict]:
     if kind not in ("daily", "weekly"):
         raise ValueError("Movement kind must be daily or weekly")
-    path = root / "data" / "ranking_history" / day / f"{kind}_movement.parquet"
-    if not path.is_file():
+    # Check universe subfolder first, then legacy flat path (n500 only)
+    history = root / "data" / "ranking_history" / day
+    universe_path = history / universe / f"{kind}_movement.parquet"
+    if universe_path.is_file():
+        path = universe_path
+    elif universe == "n500":
+        legacy_path = history / f"{kind}_movement.parquet"
+        if legacy_path.is_file():
+            path = legacy_path
+        else:
+            return []
+    else:
         return []
     with duckdb.connect(":memory:") as con:
         return _records(con.execute("SELECT * FROM read_parquet(?) ORDER BY symbol", [str(path)]))
@@ -83,9 +93,9 @@ def attach_movements(rows: list[dict], daily: list[dict], weekly: list[dict]) ->
              "weekly_rank_change": week.get(r["symbol"])} for r in rows]
 
 
-def load_rankings(day: str, root: Path = ROOT) -> list[dict]:
+def load_rankings(day: str, root: Path = ROOT, universe: str = "n500") -> list[dict]:
     """Return all members, including unranked rows and their quality flags."""
-    path = snapshot_path(day, root)
+    path = snapshot_path(day, root, universe)
     with duckdb.connect(":memory:", read_only=False) as con:
         return _records(con.execute("SELECT * FROM read_parquet(?) ORDER BY symbol", [str(path)]))
 
@@ -186,6 +196,64 @@ def freshness(day: str, db_path: Path = DB) -> dict:
             ).fetchone()[0]
     result["ranking_is_latest_stock_date"] = str(result["stock_ohlcv"]) == day and str(result["indicators"]) == day
     return result
+
+
+def universe_coverage(rows: list[dict], universe_mode: str, db_path: Path = DB) -> dict:
+    """Return coverage stats for the loaded ranking rows against the live database."""
+    if not rows:
+        return {"eligible_symbols": 0, "ranked_symbols": 0, "unranked_count": 0,
+                "unranked_reasons": {}, "membership_verified": 0, "membership_unverified": 0,
+                "isin_available": 0, "isin_unavailable": 0}
+    ranked = [r for r in rows if r.get("overall_rank") is not None and r.get("overall_score") is not None]
+    unranked = [r for r in rows if r not in ranked]
+    day = rows[0].get("date", "")
+    unranked_reasons: dict[str, int] = {}
+    for r in unranked:
+        reason = r.get("unranked_reason") or r.get("quality_flags") or "unavailable"
+        # Use only the first reason token for grouping
+        reason_key = str(reason).split(";")[0].split("|")[0].strip() or "unavailable"
+        unranked_reasons[reason_key] = unranked_reasons.get(reason_key, 0) + 1
+    with duckdb.connect(str(db_path), read_only=True) as con:
+        eligible = con.execute(
+            "SELECT count(DISTINCT symbol) FROM latest_prices WHERE series='EQ'"
+        ).fetchone()[0]
+        isin_available = con.execute(
+            "SELECT count(DISTINCT symbol) FROM latest_prices WHERE series='EQ' AND isin IS NOT NULL AND trim(isin)<>''"
+        ).fetchone()[0]
+        isin_unavailable = eligible - isin_available
+        # Count membership-verified symbols that are in this snapshot
+        symbols_in_snapshot = tuple(r["symbol"] for r in rows)
+        if symbols_in_snapshot:
+            placeholders = ",".join("?" for _ in symbols_in_snapshot)
+            member_count = con.execute(
+                f"SELECT count(DISTINCT symbol) FROM membership WHERE symbol IN ({placeholders}) "
+                f"AND valid_from<=? AND (valid_to IS NULL OR valid_to>?)",
+                [*symbols_in_snapshot, day, day]
+            ).fetchone()[0]
+        else:
+            member_count = 0
+    return {
+        "eligible_symbols": eligible,
+        "ranked_symbols": len(ranked),
+        "unranked_count": len(unranked),
+        "unranked_reasons": unranked_reasons,
+        "membership_verified": member_count,
+        "membership_unverified": len(rows) - member_count,
+        "isin_available": isin_available,
+        "isin_unavailable": isin_unavailable,
+    }
+
+
+def survivorship_warning(universe_mode: str, selected_day: str, earliest_raw_date: str) -> str | None:
+    """Return a warning string for all-NSE historical snapshots, or None."""
+    if universe_mode != "anse":
+        return None
+    if selected_day < earliest_raw_date:
+        return (f"All NSE historical snapshot for {selected_day}: delisted stocks are absent from "
+                f"current TejHQ data (earliest coverage: {earliest_raw_date}). "
+                f"Results include only currently listed equities — survivorship bias risk.")
+    return (f"All NSE snapshot for {selected_day}: delisted stocks absent from current data. "
+            f"Results cover currently listed equities only — survivorship bias risk.")
 
 
 def _actions(con, symbols: list[str], day: str) -> list[dict]:

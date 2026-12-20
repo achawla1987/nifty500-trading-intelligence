@@ -1,4 +1,52 @@
-data/
+﻿# Python
 __pycache__/
-import_log.txt
+*.py[cod]
 .venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Temporary files
+import_log.txt
+_check_schema.py
+*.log
+*.tmp
+*.wal
+
+# Phase staging and experimental workspaces
+phase944_working/
+phase945/
+phase945_evidence/
+phase945b_evidence/
+phase945c_evidence/
+phase95_staging/
+phase96_staging/
+phase96a_staging/
+phase9_1_preparation/
+phase9_2_backup/
+
+# Phase 9.3 staging
+data/phase93_staging/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local market data and generated outputs
+/data/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment
+.venv/
+venv/
+.env

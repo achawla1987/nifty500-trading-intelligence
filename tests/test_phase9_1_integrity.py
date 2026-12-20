@@ -368,7 +368,7 @@ class TestV4AndV5Fixes(unittest.TestCase):
         qlog = []
         with mock.patch.object(sr, "load_mapping", return_value={}), \
              mock.patch.object(sr, "prepare_stock", side_effect=fake_prepare):
-            res = sr.rank_stocks("2025-01-01", FakeCon(), {"minimum_clean_sessions": 253, "minimum_completed_weeks": 40}, quarantine_log=qlog)
+            res = sr.rank_stocks("2025-01-01", FakeCon(), {"minimum_clean_sessions": 253, "minimum_completed_weeks": 40}, quarantine_log=qlog, universe_query="membership")
 
         self.assertEqual(seen, [(True, "action_quarantine")])
         self.assertEqual(len(qlog), 1)

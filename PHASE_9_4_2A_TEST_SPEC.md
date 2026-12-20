@@ -1,0 +1,80 @@
+# Phase 9.4.2A — Market Integrity regression-test specification
+
+**Specification only.** No test files were changed or executed for this design. Tests below target the proposed interfaces in [PHASE_9_4_2A_INTERFACE_SPEC.md](PHASE_9_4_2A_INTERFACE_SPEC.md). The current suite uses `unittest`/pytest-compatible functions and fixtures; add tests within that style and avoid globally injecting a fake `duckdb` module into `sys.modules`.
+
+## Test layers and evidence
+
+| Layer | Purpose | Data policy |
+|---|---|---|
+| **P — pure Python** | Resolver/basis/session state machines and arithmetic | Small explicit fixtures, deterministic dates and IDs; no DuckDB or network. Synthetic *test fixtures* are allowed, never substituted for production market history. |
+| **D — read-only DuckDB integration** | Verify adapters against actual `latest_prices`, `latest_actions`, `symbol_history`, `membership`, `market_indices`, `indicator_history`; compare current/staged outputs | Open production DB `read_only=True`, use in-memory DB for any temporary views, and write no production/staging paths. A small temporary DuckDB fixture may test SQL edge cases. |
+| **E — verified external evidence** | Adjudicate real lineage, actions, official sessions, publication time and upstream price basis | Requires preserved source notice/official record with locator/hash and as-of availability. Without evidence, assert `UNRESOLVED`, not expected adjusted values. No network dependency in automated unit tests; curated evidence fixture is versioned and reviewed. |
+
+Every fixture should state exchange, symbol, ISIN, source bar IDs, basis, as-of session, known-at UTC timestamp, decision/calendar versions and expected issue codes. Compare numerical outputs to independently computed values; do not use a production snapshot as the only oracle. Test both `AS_KNOWN` and `CORRECTED_RESEARCH` where a later decision exists.
+
+## Test matrix
+
+| ID | Scenario and test layer | Input / oracle | Required assertion |
+|---|---|---|---|
+| ID-01 | Same-ISIN symbol rename **P, D** | Dated `CADILAHC`→`ZYDUSLIFE` (`INE010B01027`), nonoverlapping intervals | One identity chain across rename, no action factor, no duplicate bar date; as-of before rename returns old symbol only. Overlap or two bars on one date is unresolved. |
+| ID-02 | Verified cross-ISIN succession **P, D, E** | Explicit ANGELONE identity decision and separately verified split action, effective date 26 Feb 2026 | Predecessor bars included only when **identity** decision is verified and available by known-at; action applies once under its own decision. A verified split notice alone never creates a lineage link. |
+| ID-02B | Restructuring successor versus unrelated symbol reuse **P, D, E** | One verified successor decision, one verified `UNRELATED_SYMBOL_REUSE` decision, identical raw symbol pattern | Only successor permits the approved historical relationship; unrelated reuse does not carry bars, membership, indicators or swings. Action evidence alone changes neither identity decision. |
+| ID-03 | Same symbol, unrelated securities **P, D** | Two dated, different ISINs and no verified link; include `A → NULL → A` sandwich | Do not blend, bridge, or transfer indicator state; NULL bar retained in raw audit and excluded from comparable chain. |
+| ID-04 | Duplicate notices **P, D** | Two source notices for one economic 2:1 split, different raw IDs | One economic event ID, both notice IDs retained, 0.5 price conversion once, no duplicate indicator-state action. Repeated resolver call is deterministic. |
+| ID-05 | Conflicting factors **P, E** | Same candidate event, one 2:1 and one 5:1 notice | `UNRESOLVED` conflict with both evidence IDs; no factor, no adjusted cross-event series, no arbitrary row-order winner. |
+| ID-06 | Missing-ISIN notice **P, D, E** | CONCORDBIO and TECHM NULL-ISIN 1:1 bonuses, same observed bar ISIN on both sides | Without verified decision, retain notice and suppress cross-event derived levels; verified decision permits factor 0.5 once. NULL ISIN never means “all symbols.” |
+| ID-07 | Stale predecessor ISIN **P, D, E** | BEL 2022 and HDFCBANK 2025 notices cite long-ended intervals; KOTAKBANK/TDPOWERSYS multi-step chains | Price ratio alone cannot approve; unresolved until complete dated lineage evidence. Verified multi-step predecessor path may resolve without requiring notice ISIN to equal immediate prior bar ISIN. |
+| ID-08 | Rights/demerger **P, D, E** | NATCOPHARM 1 Oct 2026 rights notice; synthetic demerger with no terms | No generic split factor. Missing or stale-ISIN rights notice remains unresolved and cannot silently restore eligibility. Verified, sourced special terms can define distinct policy. |
+| ID-09 | Missing ex-date bar **P, D** | Monday ex-date is verified exchange session `s`; stock Monday bar missing; first later eligible bar is Wednesday `s+2` | Preserve Monday economic ex-date and `effective_session_id=s`; record missing Monday bar; apply action to prior state **before** Wednesday bar, once. Do not shift date/session to Wednesday. If Monday calendar state is `UNKNOWN`, resolution is unavailable. |
+| BAS-01 | Once-only raw adjustment **P** | 20 bars at ₹100, day 21 post 2:1 at ₹50; volume 100→200 | Raw+event EMA20 at event is ₹50; adjusted-prebars+no-event is ₹50; earlier price ×0.5 and volume ×2, later bar unchanged. |
+| BAS-02 | Price-basis idempotency/replay **P** | Tagged raw series, approved event IDs, source fingerprint, target; repeat same request; then replay via another request and retarget | First request applies once and appends one transformation; identical request returns unchanged; different path with applied event raises `BasisReplayError`; changed target requires explicit transform; unknown original basis blocks. Same request ID with changed source fingerprint raises provenance error. |
+| BAS-03 | RELIANCE call-path classification **P, D, E for upstream basis** | Trace actual `ranking_quality.prepare_stock` on 17 Dec 2026; compare independently seeded EMA200 over full versus post-demerger windows | Recomputed EMA matches raw+bonus and adjusted+no-bonus; no adjusted+bonus call occurs. Stored/recomputed difference is attributed to 1729-bar full history versus 846-bar post-demerger restart. Classify the current **double-adjustment claim** as `NOT REPRODUCED`; retain missing provenance as a separate risk. |
+| BAS-04 | CONCORDBIO bonus **P, D, E** | 4 Nov 2026, closes 1227.90→655.50, 30 affected Fibonacci dates | Until verified: no cross-event swing/level. Once verified: pre-event OHLC ×0.5, share volume ×2, same basis for indicator/chart/Fibonacci, first affected high does not show the unadjusted 1395.60 anchor. Check every affected common-stock snapshot in new staging later. |
+| BAS-05 | TECHM bonus **P, D, E** | 30 Nov 2026, closes 1813.90→950.50, 14 affected Fibonacci dates | Same behavior as BAS-04; reject the unadjusted 1860.00 cross-event swing high after verified 0.5 conversion. |
+| BAS-06 | Unknown upstream basis **P, D, E** | Source methodology absent or mixed FYERS/Tej segment with unknown adjustments | `UNKNOWN` basis blocks adjustment; no silently assumed raw status. Source locator, hash and reason persist in issue output. |
+| SES-01 | NR4/NR7 across weekend/holiday **P, D, E for official calendar** | Four/seven valid consecutive session IDs whose dates skip Saturday/Sunday or a verified NSE holiday | `session_on` explicitly returns `VERIFIED_CLOSED` for approved closure dates; NR flags use exact IDs and tie rule `<=`. An unsupported weekend/holiday assumption returns `UNKNOWN`. |
+| SES-02 | Missing expected stock session **P, D** | Session IDs 1,2,3,5… with no bar on 4; real HFCL 2 Sep→7 Dec 2026 gap | NR4/NR7 unavailable until 4/7 valid consecutive IDs after gap. HFCL 7–8 Dec flags cannot reuse September rows. `None` differs from `False`. |
+| SES-03 | Special trading session **P, E** | Verified special session inserted between ordinary session dates | Special session receives an ID and requires a valid stock bar for continuity. A missing bar breaks the window. |
+| SES-04 | Unknown/disagreeing calendar **P, D, E** | EQ dates disagree with NIFTY 50/official source, unverified special session, or source ends before as-of | `session_on` returns `UNKNOWN`, distinct from `VERIFIED_CLOSED`; no inferred holiday or NR4/NR7 result across interval; issue names conflicting sources. |
+| SES-05 | Explicit lookup states **P** | One documented trading date, one officially closed date, one unverified/missing date | Return `TRADING_SESSION`, `VERIFIED_CLOSED`, `UNKNOWN` respectively; never use `None` to conflate closure and missing calendar evidence. |
+| TIME-01 | Historical known-at leakage **P, D, E** | Event ex-date precedes notice publication or decision verification; query as-of before and after availability | As-known run cannot use the event/lineage before verified availability; corrected research may use it only with separate version/mode label. Future bars, future pivots, future calendar revisions do not enter prior outputs. |
+| CTX-01 | Common consumer consistency **P, D** | Same request fed to indicator, ranking-quality, Fibonacci single/batch, chart adapters | Identical resolved event IDs, basis target, identity chain, issue codes and session version; no consumer independently drops a NULL/stale notice. Single/batch Fibonacci outputs agree. |
+| CTX-02 | Isolation and reproducibility **P, D** | Two stocks with overlapping NULL-ISIN dates, repeated as-of calls, changed source fingerprint | One stock's gap does not affect another. Same source/decision versions yield byte-stable logical output; changed fingerprint invalidates derived cache/manifest. |
+| IMP-01 | Calculation-specific unresolved bonus **P, D** | Unresolved CONCORDBIO/TECHM event with a window crossing ex-date and a later post-event-only window | Cross-event EMA/ATR/volume inputs and Fibonacci anchors unavailable; independent delivery/ranking fields retain their own state; later post-event-only calculation may recover after warm-up. Chart labels raw discontinuity. |
+| IMP-02 | Unresolved rights/demerger **P, D** | NATCOPHARM rights and RELIANCE demerger, no verified adjustment terms | Warning plus field-specific comparability result; unaffected ranking components remain available. No implicit whole-stock rejection or automatic eligibility gain from dropping notice. |
+| IMP-03 | Verified split versus unrelated identity **P** | Same price jump under verified split/verified identity, then under unrelated-ISIN decision | First path calculates normally once; unrelated path resets indicator and Fibonacci histories and never imports prior security bars. |
+
+### Independent indicator reference tests
+
+Add a small reference implementation in the tests, separate from the production indicator functions. Use hand-calculated or independently coded expected values, with explicit exchange session IDs and verified raw/action basis. Do not change current formulas unless a failure demonstrates a defect.
+
+| Test | Independent oracle and required cases |
+|---|---|
+| EMA20/50/200 | SMA seed, then `EMA_prev + 2/(n+1) × (close − EMA_prev)`; verify warm-up, raw+split/bonus state scaling once, adjusted+no-event equivalence, and post-unresolved restart. |
+| RSI14 | Wilder 14 gain/loss seed and `(13×prior + current)/14` smoothing; verify zero-loss edge, warm-up, split/bonus state scaling and no artificial one-day momentum from an unadjusted event. |
+| ATR14 | True range from adjusted prior close and current high/low; Wilder smoothing; verify split/bonus factor prevents artificial volatility, missing bar behavior and no zero substitution. |
+| NR4 | Current high–low `<=` minimum of exactly four **consecutive exchange sessions**; verify tie, missing bar, weekend/holiday, verified split/bonus share basis, and no false narrow flag from mixed pre/post event ranges. |
+| NR7 | Same as NR4 over seven consecutive sessions; independently re-warm after gap/action boundary and test a verified special session. |
+| Relative volume | Current volume divided by prior 20 valid session average per existing formula; split/bonus reciprocal share-volume adjustment once; missing volume remains unavailable and does not become zero. |
+| Delivery trend | Current delivery percentage minus prior 20-session mean; missing delivery remains unavailable; verify share-count adjustment does not change a sourced delivery **percentage** and does not fabricate delivery quantity. |
+
+For split and bonus fixtures, assert both the correct forward-state and retro-adjusted-input paths agree and that unadjusted mixed-basis paths produce demonstrably different artificial ATR/RSI or false NR4/NR7 results. The existing `indicators.py` formulas remain the reference for intended behavior, except the confirmed consecutive-session requirement.
+
+## Independent calculations and acceptance gates
+
+1. Write a tiny reference NR4/NR7 calculator keyed by explicit integer session IDs, separate from `indicators.calculate`. Test 4/7 windows and all 115 affected symbols in a later isolated staging comparison. The audit's 256/311 figures count only **true** flags spanning a gap; re-warm-up may affect additional false flags.
+2. Use direct seeded-EMA and Wilder RSI/ATR arithmetic across a verified action in a pure fixture. Compare raw+event and adjusted+no-event paths. For actual RELIANCE, derive the factor and exact event from reviewed source evidence before calling the discrepancy resolved.
+3. Independently compute Fibonacci retracement/extension values from verified adjusted anchors for CONCORDBIO and TECHM, with pivot date ≤ confirmation date ≤ available date ≤ as-of. If evidence remains unresolved, assert unavailability instead of a price target.
+4. Compare 791 indicator files, 34 ranking snapshots and 30 Fibonacci snapshots **only in a new future staging run** after implementation approval. This specification does not run those checks. Preserve Phase 9.3 and production hashes, separate universe additions/removals from changed common-stock values, and maintain dated NIFTY 500 membership.
+5. Require all existing tests plus the new tests to pass. Existing Phase 9.1 tests explicitly assert unconditional NULL-ISIN quarantine and exact-ISIN segmentation; these must be reviewed as **legacy-policy tests**, not quietly discarded. Keep them against the legacy adapter or replace their expected behavior with explicit unresolved/verified decision fixtures under a separate approved code phase.
+
+## Existing suite interactions
+
+`tests/test_indicators.py` uses consecutive **calendar-day** synthetic rows, so it does not prove exchange-session correctness. `tests/test_phase9_1_integrity.py` covers exact-ISIN segmentation, NULL-ISIN quarantine, missing-ex-date application, checkpoint persistence and recompute status; its old-policy expectations will conflict with verified lineage/action decisions unless versioned. `tests/test_fibonacci_snapshot_isolation.py` uses SQLite fixtures and checks cross-stock isolation/alias overlap; retain that coverage, while new DuckDB integration tests verify actual SQL/view shapes. `tests/test_stock_ranking.py` has an in-memory `latest_actions.isin` fixture. `tests/test_sector_rotation.py` already tests a missing-session window but does not establish an official calendar for indicators. No global module monkeypatch should affect unrelated tests.
+
+## Open test-data decisions
+
+- Which official artifacts establish the 87 event rows' identity/factor and the five split successors, with immutable locator/hash and publication time?
+- Which verified holiday/special-session source will be curated into offline tests? The observed NIFTY 50/EQ date equality is a cross-check, not sufficient official certification.
+- Which upstream source metadata proves Tej and FYERS price adjustment basis? Without it, BAS-06 remains blocking.
+- Define numeric tolerances for float indicator adapters versus Decimal event factors and decide whether corrected-research and as-known histories need separate golden snapshots.

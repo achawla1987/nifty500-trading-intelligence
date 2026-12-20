@@ -35,9 +35,7 @@ def valid_bar(bar: dict) -> bool:
     values = [bar.get(k) for k in ("open", "high", "low", "close")]
     return (all(isinstance(x, (int, float)) and isfinite(x) for x in values)
             and values[2] > 0 and values[2] <= min(values[0], values[3])
-            and max(values[0], values[3]) <= values[1]
-            and isinstance(bar.get("volume"), (int, float))
-            and isfinite(bar["volume"]) and bar["volume"] >= 0)
+            and max(values[0], values[3]) <= values[1])
 
 
 def detect_pivots(bars: list[dict], left: int, right: int,

@@ -55,7 +55,8 @@ def completed_weekly_bars(rows, asof):
         items.sort(key=lambda x:x['date'])
         result.append({'date':items[-1]['date'],'open':items[0]['open'],
                        'high':max(x['high'] for x in items),'low':min(x['low'] for x in items),
-                       'close':items[-1]['close'],'volume':sum(x['volume'] for x in items),
+                       'close':items[-1]['close'],'volume':(sum(x['volume'] for x in items)
+                           if all(x.get('volume') is not None for x in items) else None),
                        'sessions':len(items)})
     return result
 

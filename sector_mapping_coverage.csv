@@ -1,0 +1,52 @@
+industry,macro_sector,nse_sector,sector_index,mapping_status,current_stocks,current_ranked,sector_rs_3m_available,index_bars_available,index_first_date,index_last_date
+Aerospace & Defense,Industrials,Capital Goods,,official_2023_taxonomy_no_index_proxy,6,6,0,0,,
+Agricultural Food & other Products,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Nifty FMCG,official_2023_taxonomy_with_reviewed_index_proxy,7,7,7,1729,2020-01-01,2026-12-17
+"Agricultural, Commercial & Construction Vehicles",Industrials,Capital Goods,,official_2023_taxonomy_no_index_proxy,5,4,0,0,,
+Auto Components,Consumer Discretionary,Automobile and Auto Components,Nifty Auto,official_2023_taxonomy_with_reviewed_index_proxy,27,26,26,1729,2020-01-01,2026-12-17
+Automobiles,Consumer Discretionary,Automobile and Auto Components,Nifty Auto,official_2023_taxonomy_with_reviewed_index_proxy,12,11,11,1729,2020-01-01,2026-12-17
+Banks,Financial Services,Financial Services,Nifty Bank,official_2023_taxonomy_with_reviewed_index_proxy,26,26,26,1729,2020-01-01,2026-12-17
+Beverages,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Nifty FMCG,official_2023_taxonomy_with_reviewed_index_proxy,5,5,5,1729,2020-01-01,2026-12-17
+Capital Markets,Financial Services,Financial Services,Nifty Financial Services,official_2023_taxonomy_with_reviewed_index_proxy,17,15,15,1729,2020-01-01,2026-12-17
+Cement & Cement Products,Commodities,Construction Materials,,official_2023_taxonomy_no_index_proxy,11,11,0,0,,
+Chemicals & Petrochemicals,Commodities,Chemicals,Nifty Chemicals,official_2023_taxonomy_with_reviewed_index_proxy,19,19,19,437,2025-03-11,2026-12-17
+Cigarettes & Tobacco Products,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Nifty FMCG,official_2023_taxonomy_with_reviewed_index_proxy,1,1,1,1729,2020-01-01,2026-12-17
+Commercial Services & Supplies,Services,Services,,official_2023_taxonomy_no_index_proxy,6,5,0,0,,
+Construction,Industrials,Construction,,official_2023_taxonomy_no_index_proxy,13,13,0,0,,
+Consumable Fuels,Energy,"Oil, Gas & Consumable Fuels",Nifty Energy,official_2023_taxonomy_with_reviewed_index_proxy,2,1,1,1729,2020-01-01,2026-12-17
+Consumer Durables,Consumer Discretionary,Consumer Durables,Nifty Consumer Durables,official_2023_taxonomy_with_reviewed_index_proxy,16,16,16,1711,2020-01-27,2026-12-17
+Diversified,Diversified,Diversified,,official_2023_taxonomy_no_index_proxy,1,1,0,0,,
+Diversified FMCG,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Nifty FMCG,official_2023_taxonomy_with_reviewed_index_proxy,2,1,1,1729,2020-01-01,2026-12-17
+Diversified Metals,Commodities,Metals & Mining,Nifty Metal,official_2023_taxonomy_with_reviewed_index_proxy,2,1,1,1729,2020-01-01,2026-12-17
+Electrical Equipment,Industrials,Capital Goods,,official_2023_taxonomy_no_index_proxy,21,20,0,0,,
+Entertainment,Consumer Discretionary,"Media, Entertainment & Publication",Nifty Media,official_2023_taxonomy_with_reviewed_index_proxy,4,4,4,1729,2020-01-01,2026-12-17
+Ferrous Metals,Commodities,Metals & Mining,Nifty Metal,official_2023_taxonomy_with_reviewed_index_proxy,8,7,7,1729,2020-01-01,2026-12-17
+Fertilizers & Agrochemicals,Commodities,Chemicals,Nifty Chemicals,official_2023_taxonomy_with_reviewed_index_proxy,7,7,7,437,2025-03-11,2026-12-17
+Finance,Financial Services,Financial Services,Nifty Financial Services,official_2023_taxonomy_with_reviewed_index_proxy,42,41,41,1729,2020-01-01,2026-12-17
+Financial Technology (Fintech),Financial Services,Financial Services,Nifty Financial Services,official_2023_taxonomy_with_reviewed_index_proxy,3,2,2,1729,2020-01-01,2026-12-17
+Food Products,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Nifty FMCG,official_2023_taxonomy_with_reviewed_index_proxy,5,5,5,1729,2020-01-01,2026-12-17
+Gas,Energy,"Oil, Gas & Consumable Fuels",Nifty Oil & Gas,official_2023_taxonomy_with_reviewed_index_proxy,6,6,6,1711,2020-01-27,2026-12-17
+Healthcare Equipment & Supplies,Healthcare,Healthcare,Nifty Healthcare Index,official_2023_taxonomy_with_reviewed_index_proxy,1,1,1,1502,2020-11-19,2026-12-17
+Healthcare Services,Healthcare,Healthcare,Nifty Healthcare Index,official_2023_taxonomy_with_reviewed_index_proxy,11,11,11,1502,2020-11-19,2026-12-17
+Household Products,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Nifty FMCG,official_2023_taxonomy_with_reviewed_index_proxy,1,1,1,1729,2020-01-01,2026-12-17
+IT - Services,Information Technology,Information Technology,Nifty IT,official_2023_taxonomy_with_reviewed_index_proxy,8,8,8,1729,2020-01-01,2026-12-17
+IT - Software,Information Technology,Information Technology,Nifty IT,official_2023_taxonomy_with_reviewed_index_proxy,17,16,16,1729,2020-01-01,2026-12-17
+Industrial Manufacturing,Industrials,Capital Goods,,official_2023_taxonomy_no_index_proxy,10,10,0,0,,
+Industrial Products,Industrials,Capital Goods,,official_2023_taxonomy_no_index_proxy,27,26,0,0,,
+Insurance,Financial Services,Financial Services,Nifty Financial Services,official_2023_taxonomy_with_reviewed_index_proxy,10,10,10,1729,2020-01-01,2026-12-17
+Leisure Services,Consumer Discretionary,Consumer Services,,official_2023_taxonomy_no_index_proxy,9,9,0,0,,
+Metals & Minerals Trading,Commodities,Metals & Mining,Nifty Metal,official_2023_taxonomy_with_reviewed_index_proxy,1,0,0,1729,2020-01-01,2026-12-17
+Minerals & Mining,Commodities,Metals & Mining,Nifty Metal,official_2023_taxonomy_with_reviewed_index_proxy,4,4,4,1729,2020-01-01,2026-12-17
+Non - Ferrous Metals,Commodities,Metals & Mining,Nifty Metal,official_2023_taxonomy_with_reviewed_index_proxy,5,4,4,1729,2020-01-01,2026-12-17
+Oil,Energy,"Oil, Gas & Consumable Fuels",Nifty Oil & Gas,official_2023_taxonomy_with_reviewed_index_proxy,4,3,3,1711,2020-01-27,2026-12-17
+Other Consumer Services,Consumer Discretionary,Consumer Services,,official_2023_taxonomy_no_index_proxy,1,0,0,0,,
+Personal Products,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Nifty FMCG,official_2023_taxonomy_with_reviewed_index_proxy,7,7,7,1729,2020-01-01,2026-12-17
+Petroleum Products,Energy,"Oil, Gas & Consumable Fuels",Nifty Oil & Gas,official_2023_taxonomy_with_reviewed_index_proxy,7,7,7,1711,2020-01-27,2026-12-17
+Pharmaceuticals & Biotechnology,Healthcare,Healthcare,Nifty Pharma,official_2023_taxonomy_with_reviewed_index_proxy,32,31,31,1729,2020-01-01,2026-12-17
+Power,Utilities,Power,Nifty Energy,official_2023_taxonomy_with_reviewed_index_proxy,19,17,17,1729,2020-01-01,2026-12-17
+Realty,Consumer Discretionary,Realty,Nifty Realty,official_2023_taxonomy_with_reviewed_index_proxy,11,11,11,1729,2020-01-01,2026-12-17
+Retailing,Consumer Discretionary,Consumer Services,Nifty Retail,official_2023_taxonomy_with_reviewed_index_proxy,13,11,11,128,2026-06-15,2026-12-17
+Telecom - Equipment & Accessories,Telecommunication,Telecommunication,Nifty Telecommunications,official_2023_taxonomy_with_reviewed_index_proxy,2,2,2,128,2026-06-15,2026-12-17
+Telecom - Services,Telecommunication,Telecommunication,Nifty Telecommunications,official_2023_taxonomy_with_reviewed_index_proxy,7,7,7,128,2026-06-15,2026-12-17
+Textiles & Apparels,Consumer Discretionary,Textiles,,official_2023_taxonomy_no_index_proxy,5,5,0,0,,
+Transport Infrastructure,Services,Services,,official_2023_taxonomy_no_index_proxy,3,3,0,0,,
+Transport Services,Services,Services,,official_2023_taxonomy_no_index_proxy,5,5,0,0,,
